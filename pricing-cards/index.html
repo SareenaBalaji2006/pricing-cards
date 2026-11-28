@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SaaS Pricing Cards</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    min-height:100vh;
+    padding:30px;
+}
+
+.container{
+    max-width:1200px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:white;
+    margin-bottom:30px;
+}
+
+.toggle-container{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:15px;
+    margin-bottom:40px;
+    color:white;
+    font-size:18px;
+}
+
+/* Toggle */
+
+.switch{
+    position:relative;
+    display:inline-block;
+    width:60px;
+    height:30px;
+}
+
+.switch input{
+    opacity:0;
+    width:0;
+    height:0;
+}
+
+.slider{
+    position:absolute;
+    cursor:pointer;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+    background:#ccc;
+    border-radius:30px;
+    transition:.4s;
+}
+
+.slider:before{
+    position:absolute;
+    content:"";
+    height:24px;
+    width:24px;
+    left:3px;
+    bottom:3px;
+    background:white;
+    border-radius:50%;
+    transition:.4s;
+}
+
+input:checked + .slider{
+    background:#2563eb;
+}
+
+input:checked + .slider:before{
+    transform:translateX(30px);
+}
+
+/* Pricing Cards */
+
+.pricing-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:35px 25px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+
+    transition:0.4s ease;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 20px 40px rgba(0,0,0,.2);
+}
+
+.card h2{
+    color:#111827;
+}
+
+.price{
+    font-size:48px;
+    font-weight:bold;
+    margin:25px 0;
+    color:#2563eb;
+}
+
+.price small{
+    font-size:18px;
+}
+
+.card ul{
+    list-style:none;
+}
+
+.card ul li{
+    padding:10px 0;
+    color:#374151;
+}
+
+.card button{
+    margin-top:20px;
+    width:100%;
+    padding:14px;
+    border:none;
+    background:#2563eb;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.card button:hover{
+    background:#1d4ed8;
+}
+
+.card button:focus{
+    outline:3px solid orange;
+    outline-offset:3px;
+}
+
+/* Popular Card */
+
+.popular{
+    border:4px solid #f59e0b;
+}
+
+.best{
+    border:4px solid #10b981;
+}
+
+/* Ribbon */
+
+.badge{
+    position:absolute;
+    top:18px;
+    right:-40px;
+
+    width:160px;
+
+    text-align:center;
+
+    background:#f59e0b;
+    color:white;
+
+    padding:8px;
+
+    transform:rotate(45deg);
+
+    font-size:14px;
+    font-weight:bold;
+}
+
+.best .badge{
+    background:#10b981;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .pricing-grid{
+        grid-template-columns:1fr;
+    }
+
+}
+
+@media(prefers-reduced-motion: reduce){
+
+    *{
+        animation:none !important;
+        transition:none !important;
+        scroll-behavior:auto !important;
+    }
+
+    .card:hover{
+        transform:none;
+    }
+}
+
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+<h1>SaaS Pricing Plans</h1>
+
+<div class="toggle-container">
+
+    <span>Monthly</span>
+
+    <label class="switch">
+        <input type="checkbox" id="toggle">
+        <span class="slider"></span>
+    </label>
+
+    <span>Yearly</span>
+
+</div>
+
+<div class="pricing-grid">
+
+    <!-- Starter -->
+
+    <div class="card">
+
+        <h2>Starter</h2>
+
+        <div class="price"
+             data-month="9"
+             data-year="90">
+            $9 <small>/month</small>
+        </div>
+
+        <ul>
+            <li>✔ 5 Projects</li>
+            <li>✔ Basic Analytics</li>
+            <li>✔ Email Support</li>
+        </ul>
+
+        <button>Choose Plan</button>
+
+    </div>
+
+    <!-- Popular -->
+
+    <div class="card popular">
+
+        <div class="badge">
+            POPULAR
+        </div>
+
+        <h2>Professional</h2>
+
+        <div class="price"
+             data-month="19"
+             data-year="190">
+            $19 <small>/month</small>
+        </div>
+
+        <ul>
+            <li>✔ Unlimited Projects</li>
+            <li>✔ Advanced Analytics</li>
+            <li>✔ 24/7 Support</li>
+        </ul>
+
+        <button>Choose Plan</button>
+
+    </div>
+
+    <!-- Enterprise -->
+
+    <div class="card best">
+
+        <div class="badge">
+            BEST VALUE
+        </div>
+
+        <h2>Enterprise</h2>
+
+        <div class="price"
+             data-month="39"
+             data-year="390">
+            $39 <small>/month</small>
+        </div>
+
+        <ul>
+            <li>✔ Team Access</li>
+            <li>✔ AI Reports</li>
+            <li>✔ Dedicated Manager</li>
+        </ul>
+
+        <button>Choose Plan</button>
+
+    </div>
+
+</div>
+
+</div>
+
+<script>
+
+const toggle = document.getElementById("toggle");
+const prices = document.querySelectorAll(".price");
+
+toggle.addEventListener("change",()=>{
+
+    prices.forEach(price=>{
+
+        const monthly = price.dataset.month;
+        const yearly = price.dataset.year;
+
+        if(toggle.checked){
+
+            price.innerHTML=
+            `$${yearly} <small>/year</small>`;
+
+        }else{
+
+            price.innerHTML=
+            `$${monthly} <small>/month</small>`;
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
